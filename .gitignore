@@ -1,0 +1,39 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# JetBrains IntelliJ Platform Gradle Plugin (本地缓存 / 沙箱)
+.intellijPlatform/
+
+# IntelliJ IDEA / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+*.iws.xml
+atlassian-ide-plugin.xml
+
+# Eclipse / VS Code（如本地使用）
+.classpath
+.project
+.settings/
+bin/
+.vscode/
+
+# Java / Kotlin 编译产物
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# 本地临时 / 草稿目录（保留主题生成脚本）
+.scratch/*
+!.scratch/generate.py
+.workbuddy/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~

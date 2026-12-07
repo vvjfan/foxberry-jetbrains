@@ -1,0 +1,38 @@
+<idea-plugin>
+  <id>com.github.vvjfan.foxberry.jetbrains</id>
+  <name>Foxberry</name>
+  <version>2.6.2</version>
+  <idea-version since-build="263"/>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <vendor url="https://github.com/miskiewiczm/foxberry">miskiewiczm</vendor>
+
+  <description><![CDATA[
+    <p><b>Foxberry</b> is a light Nord theme for JetBrains IDEs, ported from
+    <a href="https://github.com/miskiewiczm/foxberry">miskiewiczm/foxberry</a>.</p>
+    <p>Every accent is chosen by role: <b>text</b> for words and syntax, <b>bright</b> for bars and git markers,
+    <b>badge</b> for labels with dark text. A muted pink <b>foxberry</b> joins the Nord palette as the cursor color.</p>
+    <p>The plugin ships two themes:</p>
+    <ul>
+      <li><b>Foxberry</b> — standard syntax colors, tuned for normal editor font sizes.</li>
+      <li><b>Foxberry Contrast</b> — syntax colors darkened to 5:1 for small editor fonts.</li>
+    </ul>
+    <p>Both themes include a matching editor color scheme, console colors and the three-level
+    editor/panel/chrome surface hierarchy of the original Foxberry VS Code port.</p>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <ul>
+      <li><b>2.6.2</b> — Synced with upstream Foxberry v2.6.2 (palette and syntax colors
+          unchanged from v2.5); excluded folders keep text-only marking; light checkbox/radio icons.</li>
+      <li><b>2.5.0</b> — Foxberry palette v2.5; IntelliJ 2026.3 (build 263.x) Islands UI support;
+          added Foxberry Contrast variant.</li>
+    </ul>
+  ]]></change-notes>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="foxberry.theme.light" path="/foxberry.theme.json"/>
+    <themeProvider id="foxberry.theme.contrast" path="/foxberry-contrast.theme.json"/>
+  </extensions>
+</idea-plugin>
