@@ -78,6 +78,15 @@ python .scratch/generate.py
 
 注意：运行会**覆盖**上述已生成的资源文件；如果手工改过 `src/main/resources/` 下的主题文件，请先备份。日常构建插件不需要运行此脚本，直接 `./gradlew buildPlugin` 即可。
 
+## 自动同步上游调色板
+
+`.github/workflows/upstream-sync.yml` 每天 UTC 03:17（北京时间 11:17）运行一次，也可在 Actions 页面手动触发。它对比上游 `miskiewiczm/foxberry` 最新 Release 的三个调色板文件（`docs/PALETTE.md` 与两份 VS Code 主题 JSON）的哈希：
+
+- **无变化**：直接结束，不提交、不发布。
+- **有变化**：把上游快照存入 `.github/upstream/` 并更新 `.github/upstream-state.json`；同步版本号到 `build.gradle.kts`、`plugin.xml`、`README.md` 和生成脚本；按 `.github/scripts/color_map.json` 把可映射到上游主题键的颜色写入生成脚本；随后重新生成资源、执行 `buildPlugin`、提交并推送，最后创建（或更新）同名 GitHub Release 并附带 ZIP 产物。发布使用工作流自带的 `GITHUB_TOKEN`，无需额外配置密钥。
+
+映射表覆盖 50 个色值；其余为 JetBrains 侧派生色（色阶明暗锚点、编辑器专用背景、diff 高亮等），不会自动改动。若上游引入了映射表之外的新颜色，需要人工补充映射并核对生成脚本。
+
 ## 许可证
 
 MIT，与上游 Foxberry 一致。详见 [LICENSE](LICENSE)。

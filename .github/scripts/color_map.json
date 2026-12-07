@@ -1,0 +1,412 @@
+[
+  {
+    "from": "#147184",
+    "file": "foxberry-contrast-color-theme.json",
+    "locator": "token:Token Info"
+  },
+  {
+    "from": "#1E3A38",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#203B2A",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#233558",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#242A35",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#277362",
+    "file": "foxberry-contrast-color-theme.json",
+    "locator": "token:Support Type"
+  },
+  {
+    "from": "#287F92",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:terminal.ansiCyan"
+  },
+  {
+    "from": "#2B2D30",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#2E3440",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:editor.inlineValuesForeground"
+  },
+  {
+    "from": "#316B9A",
+    "file": "foxberry-contrast-color-theme.json",
+    "locator": "token:Meta Preprocessor"
+  },
+  {
+    "from": "#36816F",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:textPreformat.foreground"
+  },
+  {
+    "from": "#393B40",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#3A2D5F",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#3B4252",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:editor.foreground"
+  },
+  {
+    "from": "#3B95A9",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:charts.lines"
+  },
+  {
+    "from": "#3F79A8",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:editorBracketHighlight.foreground4"
+  },
+  {
+    "from": "#417338",
+    "file": "foxberry-contrast-color-theme.json",
+    "locator": "token:String"
+  },
+  {
+    "from": "#44321D",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#4667A4",
+    "file": "foxberry-contrast-color-theme.json",
+    "locator": "token:Keyword"
+  },
+  {
+    "from": "#489784",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:terminal.ansiBrightCyan"
+  },
+  {
+    "from": "#4C566A",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:minimapSlider.background"
+  },
+  {
+    "from": "#4E8044",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:terminal.ansiGreen"
+  },
+  {
+    "from": "#4F2C21",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#5374B3",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:button.background"
+  },
+  {
+    "from": "#56272B",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#5E677B",
+    "file": "foxberry-contrast-color-theme.json",
+    "locator": "token:Comment"
+  },
+  {
+    "from": "#619756",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:charts.green"
+  },
+  {
+    "from": "#658ACD",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:charts.blue"
+  },
+  {
+    "from": "#6A7488",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:terminal.ansiWhite"
+  },
+  {
+    "from": "#866035",
+    "file": "foxberry-contrast-color-theme.json",
+    "locator": "token:String Regexp"
+  },
+  {
+    "from": "#895685",
+    "file": "foxberry-contrast-color-theme.json",
+    "locator": "token:Token Debug"
+  },
+  {
+    "from": "#8E97A8",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:terminal.ansiBrightWhite"
+  },
+  {
+    "from": "#965369",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#967044",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:terminal.ansiYellow"
+  },
+  {
+    "from": "#96ADC9",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:editor.focusedStackFrameHighlightBackground"
+  },
+  {
+    "from": "#986393",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:terminal.ansiMagenta"
+  },
+  {
+    "from": "#A25029",
+    "file": "foxberry-contrast-color-theme.json",
+    "locator": "token:[Python] Decorator"
+  },
+  {
+    "from": "#A35E75",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:editorCursor.foreground"
+  },
+  {
+    "from": "#A7BDD4",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:focusBorder"
+  },
+  {
+    "from": "#AAB1BE",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:checkbox.border"
+  },
+  {
+    "from": "#AAC396",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#ACD3DE",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:quickInputList.focusBackground"
+  },
+  {
+    "from": "#AD8455",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:charts.yellow"
+  },
+  {
+    "from": "#AE444D",
+    "file": "foxberry-contrast-color-theme.json",
+    "locator": "token:Token Error"
+  },
+  {
+    "from": "#B077AB",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:charts.purple"
+  },
+  {
+    "from": "#B15E37",
+    "file": "foxberry-color-theme.json",
+    "locator": "token:[Python] Decorator"
+  },
+  {
+    "from": "#B6D3D2",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#BCC4D1",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:editor.inlineValuesBackground"
+  },
+  {
+    "from": "#BE525A",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:errorForeground"
+  },
+  {
+    "from": "#C6CCD9",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:list.focusBackground"
+  },
+  {
+    "from": "#C8CEDA",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:panel.border"
+  },
+  {
+    "from": "#C9D0DC",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:editor.inactiveSelectionBackground"
+  },
+  {
+    "from": "#CAB0C6",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#CBDDD9",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#CC7248",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:charts.orange"
+  },
+  {
+    "from": "#D1D6E0",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:statusBar.background"
+  },
+  {
+    "from": "#D3E6E3",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#D5989E",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:notification.errorBackground"
+  },
+  {
+    "from": "#D8DDE5",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#D8DEE9",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:editor.hoverHighlightBackground"
+  },
+  {
+    "from": "#DA656D",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:charts.red"
+  },
+  {
+    "from": "#DEAB9B",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:inputValidation.warningBackground"
+  },
+  {
+    "from": "#DEC0CC",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#DFE3EA",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:editor.lineHighlightBackground"
+  },
+  {
+    "from": "#E1EFDE",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#E5C4A1",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:notification.warningBackground"
+  },
+  {
+    "from": "#E5E9F0",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:minimap.background"
+  },
+  {
+    "from": "#E8D4B8",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#ECEFF4",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#EDF3FB",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#EDF5F3",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#EFF2F6",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:editor.background"
+  },
+  {
+    "from": "#EFF6ED",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#F2DFE0",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#F3E3CE",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#F5F7FA",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#F6EFF5",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#F8F0E4",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#FAEBEC",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#FAEFE8",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#FFF9EB",
+    "file": null,
+    "locator": null
+  },
+  {
+    "from": "#FFFFFF",
+    "file": "foxberry-color-theme.json",
+    "locator": "colors:button.foreground"
+  }
+]
