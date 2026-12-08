@@ -2,7 +2,7 @@
 
 [![Sync upstream Foxberry palette](https://github.com/vvjfan/foxberry-jetbrains/actions/workflows/upstream-sync.yml/badge.svg)](https://github.com/vvjfan/foxberry-jetbrains/actions/workflows/upstream-sync.yml)
 
-Foxberry 的 JetBrains IDE 移植版，基于上游 [miskiewiczm/foxberry](https://github.com/miskiewiczm/foxberry) 的 **palette v2.6.2**。
+Foxberry 的 JetBrains IDE 移植版，基于上游 [miskiewiczm/foxberry](https://github.com/miskiewiczm/foxberry) 的 **palette v2.7.0**。
 适配 **IntelliJ IDEA 2026.3（build 263.x）**，兼容 2026.3 默认的 Islands Light 界面。
 
 ## 包含的两种主题
@@ -24,7 +24,7 @@ Foxberry 的 JetBrains IDE 移植版，基于上游 [miskiewiczm/foxberry](https
 ./gradlew buildPlugin
 ```
 
-产物在 `build/distributions/foxberry-jetbrains-2.6.2.zip`。
+产物在 `build/distributions/foxberry-jetbrains-2.7.0.zip`。
 
 在 IDEA 中：`Settings → Plugins → ⚙ → Install Plugin from Disk...`，选择该 ZIP，重启。
 
