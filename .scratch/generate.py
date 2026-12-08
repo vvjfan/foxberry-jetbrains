@@ -498,7 +498,7 @@ def attributes(p):
         a("WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES", bg=BG["badge"], stripe="#A35E75"),
         a("WRONG_REFERENCES_ATTRIBUTES", fg=ER, eff=4, effc=ER),
         a("TODO_DEFAULT_ATTRIBUTES", fg=K, font=1, stripe="#658ACD"),
-        a("WARNING_ATTRIBUTES", eff=1, effc="#967044", stripe="#AD8455"),
+        a("WARNING_ATTRIBUTES", eff=2, effc="#967044", stripe="#AD8455"),
         a("ERROR_ATTRIBUTES", fg=ER),
         a("FOLDED_TEXT_ATTRIBUTES", fg=C, bg=BG["match"]),
         a("IMPLICIT_ANONYMOUS_CLASS_PARAMETER_ATTRIBUTES", fg=N),
