@@ -18,6 +18,12 @@
     <option name="TEARLINE_COLOR" value="C9D0DC" />
     <option name="FOLDED_TEXT_BORDER_COLOR" value="BCC4D1" />
     <option name="CONSOLE_BACKGROUND_KEY" value="E5E9F0" />
+    <!-- Git blame annotation backgrounds: Foxberry -160 tints, no yellow -->
+    <option name="VCS_ANNOTATIONS_COLOR_1" value="EFF6ED" />
+    <option name="VCS_ANNOTATIONS_COLOR_2" value="EDF3FB" />
+    <option name="VCS_ANNOTATIONS_COLOR_3" value="EDF5F3" />
+    <option name="VCS_ANNOTATIONS_COLOR_4" value="F6EFF5" />
+    <option name="VCS_ANNOTATIONS_COLOR_5" value="FAEBEC" />
   </colors>
   <attributes>
     <option name="TEXT">

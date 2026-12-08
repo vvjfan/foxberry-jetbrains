@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
+from http.client import RemoteDisconnected
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "src/main/resources"
@@ -32,7 +33,7 @@ def load_skeleton():
         TPL_CACHE.write_bytes(raw)
         print(f"skeleton: fetched {THEME_REF} from JetBrains/intellij-community")
         return skeleton
-    except (URLError, ValueError) as exc:
+    except (URLError, OSError, RemoteDisconnected, ValueError) as exc:
         if not TPL_CACHE.exists():
             raise SystemExit(
                 f"cannot fetch {THEME_URL}: {exc}\n"
@@ -562,6 +563,12 @@ def render_scheme(name, contrast_mode):
         '    <option name="TEARLINE_COLOR" value="C9D0DC" />',
         '    <option name="FOLDED_TEXT_BORDER_COLOR" value="BCC4D1" />',
         '    <option name="CONSOLE_BACKGROUND_KEY" value="E5E9F0" />',
+        "    <!-- Git blame annotation backgrounds: Foxberry -160 tints, no yellow -->",
+        '    <option name="VCS_ANNOTATIONS_COLOR_1" value="EFF6ED" />',
+        '    <option name="VCS_ANNOTATIONS_COLOR_2" value="EDF3FB" />',
+        '    <option name="VCS_ANNOTATIONS_COLOR_3" value="EDF5F3" />',
+        '    <option name="VCS_ANNOTATIONS_COLOR_4" value="F6EFF5" />',
+        '    <option name="VCS_ANNOTATIONS_COLOR_5" value="FAEBEC" />',
         "  </colors>",
         "  <attributes>",
     ]
