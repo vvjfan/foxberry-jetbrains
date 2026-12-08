@@ -45,7 +45,7 @@ jobs:
 
       - name: Build plugin
         if: steps.sync.outputs.changed == 'true'
-        run: ./gradlew buildPlugin --console=plain
+        run: bash ./gradlew buildPlugin --console=plain
 
       - name: Commit and push updates
         if: steps.sync.outputs.changed == 'true'
