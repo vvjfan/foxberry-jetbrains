@@ -1,5 +1,7 @@
 # Foxberry for IntelliJ IDEA
 
+[![Sync upstream Foxberry palette](https://github.com/vvjfan/foxberry-jetbrains/actions/workflows/upstream-sync.yml/badge.svg)](https://github.com/vvjfan/foxberry-jetbrains/actions/workflows/upstream-sync.yml)
+
 Foxberry 的 JetBrains IDE 移植版，基于上游 [miskiewiczm/foxberry](https://github.com/miskiewiczm/foxberry) 的 **palette v2.6.2**。
 适配 **IntelliJ IDEA 2026.3（build 263.x）**，兼容 2026.3 默认的 Islands Light 界面。
 
