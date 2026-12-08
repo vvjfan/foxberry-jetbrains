@@ -295,8 +295,8 @@
     </option>
     <option name="WARNING_ATTRIBUTES">
       <value>
-        <option name="BACKGROUND" value="E5C4A1" />
         <option name="EFFECT_TYPE" value="1" />
+        <option name="EFFECT_COLOR" value="967044" />
         <option name="ERROR_STRIPE_COLOR" value="AD8455" />
       </value>
     </option>
