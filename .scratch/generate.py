@@ -1,5 +1,5 @@
 """Generate Foxberry IntelliJ theme resources from the official Islands Light UI skeleton
-and the upstream Foxberry palette (v2.6.2).
+and the upstream Foxberry palette (v2.7.0).
 
 The skeleton is fetched from JetBrains/intellij-community at THEME_REF, which must stay
 in sync with the IDEA version in build.gradle.kts. The local copy is an offline fallback.
