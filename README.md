@@ -91,7 +91,7 @@ python .scratch/generate.py
 
 ## 手动改动后自动发布
 
-`.github/workflows/release-on-push.yml` 在每次向 `master` 推送人工提交后运行：读取 `build.gradle.kts` 中的版本，执行 `buildPlugin`，然后把 `build/distributions/foxberry-jetbrains-<版本>.zip` 发布到同名 Release（`v<版本>`）。若该 Release 已存在，则替换 ZIP 并在说明中追加本次提交；不存在则新建。使用工作流自带的 `GITHUB_TOKEN`，无需额外配置密钥。
+`.github/workflows/release-on-push.yml` 在每次向 `master` 推送人工提交后运行：读取 `build.gradle.kts` 中的版本，执行 `buildPlugin`，然后把 `build/distributions/foxberry-jetbrains-<版本>.zip` 发布为一个新的 Release。标签为 `v<版本>-g<提交短哈希>`（例如 `v2.7.0-gbeef57d`），因此每次推送都能在 Releases 列表看到独立条目；插件内版本仍为 `build.gradle.kts` 中的值。若同一提交被重复推送，则只替换该标签下的 ZIP。使用工作流自带的 `GITHUB_TOKEN`，无需额外配置密钥。
 
 由上游同步工作流（`github-actions[bot]`）产生的推送会被跳过，以免同一个版本被重复发布；这类推送的发布仍由上游同步工作流负责。
 

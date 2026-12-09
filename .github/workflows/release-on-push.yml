@@ -36,9 +36,11 @@ jobs:
             echo "Unable to read version from build.gradle.kts" >&2
             exit 1
           fi
+          short=$(git rev-parse --short HEAD)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "tag=v$version" >> "$GITHUB_OUTPUT"
-          echo "Version: $version, tag: v$version"
+          echo "short=$short" >> "$GITHUB_OUTPUT"
+          echo "tag=v${version}-g${short}" >> "$GITHUB_OUTPUT"
+          echo "Version: $version, commit: $short, tag: v${version}-g${short}"
 
       - name: Build plugin
         run: bash ./gradlew buildPlugin --console=plain
@@ -57,24 +59,22 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.meta.outputs.tag }}
           VERSION: ${{ steps.meta.outputs.version }}
+          SHORT: ${{ steps.meta.outputs.short }}
         run: |
           set -e
           asset="build/distributions/foxberry-jetbrains-${VERSION}.zip"
+          subject=$(git log -1 --pretty=%s)
+          notes="JetBrains plugin build from \`${GITHUB_SHA::7}\` on \`master\`."
+          notes="${notes}"$'\n\n'"- Commit: ${subject}"
+          notes="${notes}"$'\n'"- Plugin version: ${VERSION}"
           if gh release view "$TAG" >/dev/null 2>&1; then
+            # Same commit pushed again (e.g. force push): keep one release per commit.
             gh release upload "$TAG" "$asset" --clobber
-            notes=$(gh release view "$TAG" --json body --jq '.body' 2>/dev/null || true)
-            if [ "$notes" = "null" ]; then notes=""; fi
-            entry="- \`${GITHUB_SHA::7}\` $(git log -1 --pretty=%s)"
-            if [ -n "$notes" ]; then
-              notes="${notes}"$'\n'"${entry}"
-            else
-              notes="$entry"
-            fi
             gh release edit "$TAG" --notes "$notes"
           else
             gh release create "$TAG" "$asset" \
-              --title "Foxberry for IntelliJ ${VERSION}" \
-              --generate-notes
+              --title "Foxberry for IntelliJ ${VERSION} (${SHORT})" \
+              --notes "$notes"
           fi
 
       - name: Summarize
