@@ -1562,6 +1562,23 @@
     },
     "EditorPane": {
       "background": "popup-bg"
+    },
+    "ScrollBar": {
+      "background": "gray-150",
+      "thumbColor": "gray-100",
+      "thumbBorderColor": "gray-110",
+      "hoverThumbColor": "gray-80",
+      "hoverThumbBorderColor": "gray-90",
+      "trackColor": "transparent",
+      "hoverTrackColor": "transparent",
+      "Transparent": {
+        "thumbColor": "gray-100",
+        "thumbBorderColor": "gray-110",
+        "hoverThumbColor": "gray-80",
+        "hoverThumbBorderColor": "gray-90",
+        "trackColor": "transparent",
+        "hoverTrackColor": "transparent"
+      }
     }
   },
   "icons": {

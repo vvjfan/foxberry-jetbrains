@@ -412,6 +412,26 @@ icons["ColorPalette"].update({
 # the Foxberry popup color so the documentation popup matches the theme.
 ui.setdefault("EditorPane", {})["background"] = "popup-bg"
 
+# Scrollbars: neither Islands Light nor expUI_light defines them, so they fall
+# back to intellijlaf's neutral grey (#73737333). Use the Foxberry gray ramp.
+ui.setdefault("ScrollBar", {}).update({
+    "background": "gray-150",
+    "thumbColor": "gray-100",
+    "thumbBorderColor": "gray-110",
+    "hoverThumbColor": "gray-80",
+    "hoverThumbBorderColor": "gray-90",
+    "trackColor": "transparent",
+    "hoverTrackColor": "transparent",
+})
+ui.setdefault("ScrollBar", {}).setdefault("Transparent", {}).update({
+    "thumbColor": "gray-100",
+    "thumbBorderColor": "gray-110",
+    "hoverThumbColor": "gray-80",
+    "hoverThumbBorderColor": "gray-90",
+    "trackColor": "transparent",
+    "hoverTrackColor": "transparent",
+})
+
 theme_common = {
     "dark": False,
     "author": "vvjfan (miskiewiczm/foxberry palette) - JetBrains port",
@@ -569,6 +589,9 @@ def render_scheme(name, contrast_mode):
         '    <option name="TEARLINE_COLOR" value="C9D0DC" />',
         '    <option name="FOLDED_TEXT_BORDER_COLOR" value="BCC4D1" />',
         '    <option name="CONSOLE_BACKGROUND_KEY" value="E5E9F0" />',
+        # Quick-documentation popup reads EditorColors.DOCUMENTATION_COLOR, not
+        # the UI theme's EditorPane background; default is #F7F7F7.
+        '    <option name="DOCUMENTATION_COLOR" value="EFF2F6" />',
         "    <!-- Git blame annotation backgrounds: Foxberry -160 tints, no yellow -->",
         '    <option name="VCS_ANNOTATIONS_COLOR_1" value="EFF6ED" />',
         '    <option name="VCS_ANNOTATIONS_COLOR_2" value="EDF3FB" />',
