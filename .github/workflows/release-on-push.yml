@@ -1,0 +1,87 @@
+name: Build and release on master push
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-on-master
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # The upstream sync workflow commits with GITHUB_TOKEN and publishes its own
+    # release, so skip those pushes to avoid publishing the same version twice.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Read plugin version
+        id: meta
+        run: |
+          set -e
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' build.gradle.kts)
+          if [ -z "$version" ]; then
+            echo "Unable to read version from build.gradle.kts" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "Version: $version, tag: v$version"
+
+      - name: Build plugin
+        run: bash ./gradlew buildPlugin --console=plain
+
+      - name: Verify artifact
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -e
+          asset="build/distributions/foxberry-jetbrains-${VERSION}.zip"
+          test -f "$asset"
+          echo "Artifact: $asset ($(stat -c%s "$asset") bytes)"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -e
+          asset="build/distributions/foxberry-jetbrains-${VERSION}.zip"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$asset" --clobber
+            notes=$(gh release view "$TAG" --json body --jq '.body' 2>/dev/null || true)
+            if [ "$notes" = "null" ]; then notes=""; fi
+            entry="- \`${GITHUB_SHA::7}\` $(git log -1 --pretty=%s)"
+            if [ -n "$notes" ]; then
+              notes="${notes}"$'\n'"${entry}"
+            else
+              notes="$entry"
+            fi
+            gh release edit "$TAG" --notes "$notes"
+          else
+            gh release create "$TAG" "$asset" \
+              --title "Foxberry for IntelliJ ${VERSION}" \
+              --generate-notes
+          fi
+
+      - name: Summarize
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          echo "version=$VERSION" >> "$GITHUB_STEP_SUMMARY"
+          echo "tag=$TAG" >> "$GITHUB_STEP_SUMMARY"
+          echo "asset=foxberry-jetbrains-$VERSION.zip" >> "$GITHUB_STEP_SUMMARY"
