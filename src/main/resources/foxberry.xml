@@ -84,6 +84,12 @@
         <option name="FOREGROUND" value="3B4252" />
       </value>
     </option>
+    <option name="DEFAULT_DOC_MARKUP">
+      <value>
+        <option name="FOREGROUND" value="6A7488" />
+        <option name="BACKGROUND" value="EDF5F3" />
+      </value>
+    </option>
     <option name="DEFAULT_CONSTANT">
       <value>
         <option name="FOREGROUND" value="986393" />

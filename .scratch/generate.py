@@ -194,10 +194,10 @@ SEMANTIC = {
     "got-it-border": "#C9D0DC",
 
     "control-bg": "#EFF2F6",
-    "control-bg-disabled": "#DFE3EA",
+    "control-bg-disabled": "#E5E9F0",
     "control-bg-raised": "#EFF2F6",
     "control-border": "#C9D0DC",
-    "control-border-disabled": "#D8DEE9",
+    "control-border-disabled": "#BCC4D1",
     "control-border-raised": "#AAB1BE",
     "control-bg-small": "#D8DEE9",
     "control-bg-small-disabled": "#EFF2F6",
@@ -407,6 +407,11 @@ icons["ColorPalette"].update({
     "Checkbox.Border.Disabled": FB_DIS_BORDER,
 })
 
+# Islands Light skeleton has no EditorPane/background, so Swing's JEditorPane
+# (used by the quick-documentation popup) falls back to #F7F7F7. Point it at
+# the Foxberry popup color so the documentation popup matches the theme.
+ui.setdefault("EditorPane", {})["background"] = "popup-bg"
+
 theme_common = {
     "dark": False,
     "author": "vvjfan (miskiewiczm/foxberry palette) - JetBrains port",
@@ -472,6 +477,7 @@ def attributes(p):
         a("DEFAULT_BLOCK_COMMENT", fg=C), a("DEFAULT_LINE_COMMENT", fg=C),
         a("DEFAULT_DOC_COMMENT", fg=C), a("DEFAULT_DOC_COMMENT_TAG", fg=T, eff=1, effc=T),
         a("DEFAULT_DOC_COMMENT_TAG_VALUE", fg=TX),
+        a("DEFAULT_DOC_MARKUP", fg=C, bg="#EDF5F3"),
         a("DEFAULT_CONSTANT", fg=N), a("DEFAULT_NUMBER", fg=N),
         a("CUSTOM_NUMBER_ATTRIBUTES", fg=N), a("CUSTOM_STRING_ATTRIBUTES", fg=S),
         a("DEFAULT_STRING", fg=S), a("DEFAULT_VALID_STRING_ESCAPE", fg=E),

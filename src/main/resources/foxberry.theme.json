@@ -211,10 +211,10 @@
     "main-window-bg-alt": "#D8DEE9",
     "main-window-border": "#C9D0DC",
     "control-bg": "#EFF2F6",
-    "control-bg-disabled": "#DFE3EA",
+    "control-bg-disabled": "#E5E9F0",
     "control-bg-raised": "#EFF2F6",
     "control-border": "#C9D0DC",
-    "control-border-disabled": "#D8DEE9",
+    "control-border-disabled": "#BCC4D1",
     "control-border-raised": "#AAB1BE",
     "control-border-over-accent": "transparent-white-50",
     "control-bg-small": "#D8DEE9",
@@ -1559,6 +1559,9 @@
       "Advertiser": {
         "background": "gray-160"
       }
+    },
+    "EditorPane": {
+      "background": "popup-bg"
     }
   },
   "icons": {
