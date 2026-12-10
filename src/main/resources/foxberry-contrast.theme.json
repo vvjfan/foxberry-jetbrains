@@ -644,7 +644,7 @@
     },
     "FileColor": {
       "Yellow": "transparent",
-      "Green": "#EDFAEF",
+      "Green": "green-160",
       "Orange": "#FFEFE3",
       "Rose": "#FFEBEC",
       "Violet": "#F5EDFF",
@@ -1156,10 +1156,14 @@
     "VersionControl": {
       "Log": {
         "Commit": {
-          "currentBranchBackground": "#EDF3FF",
-          "unmatchedForeground": "#818594",
-          "hoveredBackground": "#E9EAEC",
-          "Reference.foreground": "#6C707E"
+          "currentBranchBackground": "blue-160",
+          "unmatchedForeground": "gray-80",
+          "hoveredBackground": "gray-120",
+          "Reference.foreground": "text-secondary",
+          "selectionBackground": "selection-bg-active",
+          "selectionInactiveBackground": "selection-bg-inactive",
+          "selectionForeground": "text-default",
+          "selectionInactiveForeground": "text-default"
         },
         "Graph": {
           "saturation": 0.6,
@@ -1171,13 +1175,20 @@
         "borderColor": "#DFE1E5"
       },
       "GitLog": {
-        "headIconColor": "#FFAF0F",
-        "localBranchIconColor": "#369650",
-        "otherIconColor": "#6C707E",
-        "remoteBranchIconColor": "#834DF0",
-        "tagIconColor": "#6C707E"
+        "headIconColor": "orange-100",
+        "localBranchIconColor": "green-100",
+        "otherIconColor": "text-muted",
+        "remoteBranchIconColor": "purple-100",
+        "tagIconColor": "teal-100"
       },
-      "Merge.Status.NoConflicts.foreground": "#1F7536"
+      "Merge.Status.NoConflicts.foreground": "#1F7536",
+      "FileHistory.Commit": {
+        "selectedBranchBackground": "blue-160"
+      },
+      "RefLabel": {
+        "foreground": "text-secondary",
+        "backgroundBase": "gray-140"
+      }
     },
     "WelcomeScreen.Details.background": "popup-bg",
     "TipOfTheDay": {

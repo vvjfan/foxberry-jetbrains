@@ -315,6 +315,10 @@ ui = remap_refs(TPL["ui"])
 # skeleton's warm cream (#FFF9EB) clashes with Foxberry's cool Nord surfaces,
 # so use the cool blue-tinted gray already in the palette for that role.
 ui["FileColor"]["Yellow"] = "transparent"
+# IntelliJ marks "test source root" folders with FileColor/Green. The Islands
+# skeleton hard-codes a vivid mint (#EDFAEF) that clashes with Foxberry's cool
+# palette; use the palette's own soft green step instead.
+ui["FileColor"]["Green"] = "green-160"
 
 # ---- Foxberry light checkbox / radio icons --------------------------------
 # The Islands skeleton maps checkbox/radio to expUI *dark* SVGs, whose fills are
@@ -430,6 +434,36 @@ ui.setdefault("ScrollBar", {}).setdefault("Transparent", {}).update({
     "hoverThumbBorderColor": "gray-90",
     "trackColor": "transparent",
     "hoverTrackColor": "transparent",
+})
+
+# Git Log / Graph: the Islands skeleton hardcodes IntelliJ's default light
+# colors (bright orange/green/purple, blue-ish highlight) that clash with
+# Foxberry. Remap to role-appropriate Foxberry accents, keeping each marker
+# visually distinct.
+ui.setdefault("VersionControl", {}).setdefault("GitLog", {}).update({
+    "headIconColor": "orange-100",
+    "localBranchIconColor": "green-100",
+    "remoteBranchIconColor": "purple-100",
+    "tagIconColor": "teal-100",
+    "otherIconColor": "text-muted",
+})
+vc_log = ui["VersionControl"].setdefault("Log", {})
+vc_commit = vc_log.setdefault("Commit", {})
+vc_commit["currentBranchBackground"] = "blue-160"
+vc_commit["unmatchedForeground"] = "gray-80"
+vc_commit["Reference.foreground"] = "text-secondary"
+vc_commit["selectionBackground"] = "selection-bg-active"
+vc_commit["selectionInactiveBackground"] = "selection-bg-inactive"
+vc_commit["selectionForeground"] = "text-default"
+vc_commit["selectionInactiveForeground"] = "text-default"
+# Git Log's renderer paints hoveredBackground as an opaque color, so the
+# translucent global hover key (#2E344010) shows up as a dark slab with
+# unreadable text. Use an opaque light step from the Foxberry ramp instead.
+vc_commit["hoveredBackground"] = "gray-120"
+ui["VersionControl"].setdefault("FileHistory.Commit", {})["selectedBranchBackground"] = "blue-160"
+ui["VersionControl"].setdefault("RefLabel", {}).update({
+    "foreground": "text-secondary",
+    "backgroundBase": "gray-140",
 })
 
 theme_common = {
