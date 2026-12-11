@@ -586,6 +586,27 @@ def attributes(p):
         a("CONSOLE_NORMAL_OUTPUT", fg=TX), a("CONSOLE_ERROR_OUTPUT", fg=ER),
         a("CONSOLE_SYSTEM_OUTPUT", fg=C), a("CONSOLE_USER_INPUT", fg=K),
         a("CONSOLE_RANGE_TO_EXECUTE", bg=BG["match"]),
+        # ANSI console palette used by build tools (Maven/Gradle run logs:
+        # INFO=blue, BUILD SUCCESS=green, WARNING=yellow). IDEA defaults are
+        # vivid primaries (#063FDB / #067D17 / #B28C00) that clash with
+        # Foxberry; map each to the palette's role color while keeping the
+        # ANSI hue semantics and enough contrast on the light console bg.
+        a("CONSOLE_BLACK_OUTPUT", fg="#3B4252"),
+        a("CONSOLE_RED_OUTPUT", fg="#DA656D"),
+        a("CONSOLE_GREEN_OUTPUT", fg="#619756"),
+        a("CONSOLE_YELLOW_OUTPUT", fg="#AD8455"),
+        a("CONSOLE_BLUE_OUTPUT", fg="#5374B3"),
+        a("CONSOLE_MAGENTA_OUTPUT", fg="#B077AB"),
+        a("CONSOLE_CYAN_OUTPUT", fg="#489784"),
+        a("CONSOLE_GRAY_OUTPUT", fg="#8E97A8"),
+        a("CONSOLE_DARKGRAY_OUTPUT", fg="#6A7488"),
+        a("CONSOLE_WHITE_OUTPUT", fg="#BCC4D1"),
+        a("CONSOLE_RED_BRIGHT_OUTPUT", fg="#BE525A"),
+        a("CONSOLE_GREEN_BRIGHT_OUTPUT", fg="#4E8044"),
+        a("CONSOLE_YELLOW_BRIGHT_OUTPUT", fg="#967044"),
+        a("CONSOLE_BLUE_BRIGHT_OUTPUT", fg="#3B5C99"),
+        a("CONSOLE_MAGENTA_BRIGHT_OUTPUT", fg="#925296"),
+        a("CONSOLE_CYAN_BRIGHT_OUTPUT", fg="#3A7D70"),
         a("GHERKIN_PYSTRING", fg=S), a("GHERKIN_REGEXP_PARAMETER", fg=N),
         a("GO_BUILTIN_CONSTANT", fg=K), a("GO_BUILTIN_FUNCTION_CALL", fg=K),
         a("GO_BUILTIN_TYPE_REFERENCE", fg=K), a("GO_BUILTIN_VARIABLE", fg=K),
