@@ -17,6 +17,7 @@
     <option name="GUTTER_BACKGROUND" value="EFF2F6" />
     <option name="TEARLINE_COLOR" value="C9D0DC" />
     <option name="FOLDED_TEXT_BORDER_COLOR" value="BCC4D1" />
+    <option name="DIFF_SEPARATOR_WAVE" value="D8DEE9" />
     <option name="CONSOLE_BACKGROUND_KEY" value="E5E9F0" />
     <option name="DOCUMENTATION_COLOR" value="EFF2F6" />
     <!-- Git blame annotation backgrounds: Foxberry -160 tints, no yellow -->
@@ -373,6 +374,30 @@
       <value>
         <option name="BACKGROUND" value="F2DFE0" />
         <option name="ERROR_STRIPE_COLOR" value="DA656D" />
+      </value>
+    </option>
+    <option name="DIFF_CONFLICT">
+      <value>
+        <option name="BACKGROUND" value="E6BDC1" />
+        <option name="ERROR_STRIPE_COLOR" value="DA656D" />
+      </value>
+    </option>
+    <option name="DIFF_UNKNOWN">
+      <value>
+        <option name="BACKGROUND" value="E5E9F0" />
+        <option name="ERROR_STRIPE_COLOR" value="D8DEE9" />
+      </value>
+    </option>
+    <option name="DIFF_DELETED_FROM_FS">
+      <value>
+        <option name="BACKGROUND" value="F2DFE0" />
+        <option name="ERROR_STRIPE_COLOR" value="D5989E" />
+      </value>
+    </option>
+    <option name="DIFF_ABSENT">
+      <value>
+        <option name="BACKGROUND" value="EFF2F6" />
+        <option name="ERROR_STRIPE_COLOR" value="D8DEE9" />
       </value>
     </option>
     <option name="CONSOLE_NORMAL_OUTPUT">

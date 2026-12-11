@@ -577,6 +577,12 @@ def attributes(p):
         a("DIFF_MODIFIED", bg=BG["modify"], stripe="#AD8455"),
         a("DIFF_INSERTED", bg=BG["insert"], stripe="#619756"),
         a("DIFF_DELETED", bg=BG["delete"], stripe="#DA656D"),
+        # Remaining diff states: IDEA defaults use warm pink / vivid blue / flat
+        # grey that clash with Foxberry. Map to palette semantic steps.
+        a("DIFF_CONFLICT", bg="#E6BDC1", stripe="#DA656D"),        # red-150 / red-100
+        a("DIFF_UNKNOWN", bg="#E5E9F0", stripe="#D8DEE9"),         # gray-140 / gray-120
+        a("DIFF_DELETED_FROM_FS", bg="#F2DFE0", stripe="#D5989E"), # red-160 / red-140
+        a("DIFF_ABSENT", bg="#EFF2F6", stripe="#D8DEE9"),          # gray-150 / gray-120
         a("CONSOLE_NORMAL_OUTPUT", fg=TX), a("CONSOLE_ERROR_OUTPUT", fg=ER),
         a("CONSOLE_SYSTEM_OUTPUT", fg=C), a("CONSOLE_USER_INPUT", fg=K),
         a("CONSOLE_RANGE_TO_EXECUTE", bg=BG["match"]),
@@ -630,6 +636,8 @@ def render_scheme(name, contrast_mode):
         f'    <option name="GUTTER_BACKGROUND" value="{BG["gutter"][1:]}" />',
         '    <option name="TEARLINE_COLOR" value="C9D0DC" />',
         '    <option name="FOLDED_TEXT_BORDER_COLOR" value="BCC4D1" />',
+        # Separator wave between changed hunks; IDEA default d0d0d0 flat grey.
+        '    <option name="DIFF_SEPARATOR_WAVE" value="D8DEE9" />',
         '    <option name="CONSOLE_BACKGROUND_KEY" value="E5E9F0" />',
         # Quick-documentation popup reads EditorColors.DOCUMENTATION_COLOR, not
         # the UI theme's EditorPane background; default is #F7F7F7.
