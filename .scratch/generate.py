@@ -320,6 +320,14 @@ ui["FileColor"]["Yellow"] = "transparent"
 # palette; use the palette's own soft green step instead.
 ui["FileColor"]["Green"] = "green-160"
 
+# Input placeholders (TextComponentEmptyText / StatusText) are drawn with
+# SimpleTextAttributes.GRAYED_ATTRIBUTES -> NamedColorUtil.getInactiveTextColor()
+# -> namedColor("Component.infoForeground"), which reads UIManager key
+# "Component.infoForeground". Islands Light only has the wildcard "*/infoForeground",
+# so this falls back to IDEA's neutral grey (#999999). Define it explicitly with
+# Foxberry's muted text so placeholders read as intentional secondary text.
+ui.setdefault("Component", {})["infoForeground"] = "text-muted"
+
 # ---- Foxberry light checkbox / radio icons --------------------------------
 # The Islands skeleton maps checkbox/radio to expUI *dark* SVGs, whose fills are
 # hardcoded #2B2D30/#393B40. ColorPalette patching only rewrites the light

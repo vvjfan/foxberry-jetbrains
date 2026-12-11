@@ -542,7 +542,8 @@
       "errorFocusColor": "control-error-border",
       "inactiveErrorFocusColor": "control-error-border-secondary",
       "warningFocusColor": "control-warning-border",
-      "inactiveWarningFocusColor": "control-warning-border-secondary"
+      "inactiveWarningFocusColor": "control-warning-border-secondary",
+      "infoForeground": "text-muted"
     },
     "Counter": {
       "background": "accent-neutral-bg",
