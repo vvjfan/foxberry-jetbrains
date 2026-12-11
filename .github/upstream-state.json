@@ -1,7 +1,7 @@
 {
   "upstream": "miskiewiczm/foxberry",
-  "tag": "v2.8.0",
-  "version": "2.8.0",
+  "tag": "v2.9.0",
+  "version": "2.9.0",
   "hashes": {
     "docs/PALETTE.md": "64979c0d75f9bcc968afa15d2b6c6d59eebd087564d112f0e170cdd505ea2d69",
     "themes/vscode/themes/foxberry-color-theme.json": "2dd468154dc57095e4402bb1ab3f68a50540ff8522465363da870100d6a75e79",
