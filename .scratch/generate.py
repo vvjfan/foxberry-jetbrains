@@ -328,6 +328,15 @@ ui["FileColor"]["Green"] = "green-160"
 # Foxberry's muted text so placeholders read as intentional secondary text.
 ui.setdefault("Component", {})["infoForeground"] = "text-muted"
 
+# Completion (lookup) selected row. LookupCellRenderer reads these via
+# namedColor; Islands Light leaves them undefined so they fall back to IDEA's
+# blue-grey (#C5DCFC / #DFDFDF). The list background itself comes from the
+# scheme's LOOKUP_COLOR set in render_scheme().
+ui.setdefault("CompletionPopup", {}).update({
+    "selectionBackground": "selection-bg-active",
+    "selectionInactiveBackground": "selection-bg-inactive",
+})
+
 # ---- Foxberry light checkbox / radio icons --------------------------------
 # The Islands skeleton maps checkbox/radio to expUI *dark* SVGs, whose fills are
 # hardcoded #2B2D30/#393B40. ColorPalette patching only rewrites the light
@@ -653,6 +662,9 @@ def render_scheme(name, contrast_mode):
         f'    <option name="CARET_ROW_COLOR" value="{BG["line"][1:]}" />',
         f'    <option name="SELECTION_BACKGROUND" value="{BG["selection"][1:]}" />',
         f'    <option name="SELECTION_FOREGROUND" value="{p["strong"][1:]}" />',
+        # Code-completion (lookup) popup background + advertiser bar. IDEA default
+        # LOOKUP_COLOR=f7f7f7 overrides the UI theme's CompletionPopup/background.
+        '    <option name="LOOKUP_COLOR" value="EFF2F6" />',
         '    <option name="LINE_NUMBERS_COLOR" value="AAB1BE" />',
         f'    <option name="GUTTER_BACKGROUND" value="{BG["gutter"][1:]}" />',
         '    <option name="TEARLINE_COLOR" value="C9D0DC" />',

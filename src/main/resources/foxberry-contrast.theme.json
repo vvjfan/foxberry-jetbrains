@@ -855,7 +855,9 @@
         "foreground": "text-secondary",
         "background": "popup-bg-inline",
         "borderInsets": "6,12,6,12"
-      }
+      },
+      "selectionBackground": "selection-bg-active",
+      "selectionInactiveBackground": "selection-bg-inactive"
     },
     "ProgressBar": {
       "progressColor": "control-brand-bg",
