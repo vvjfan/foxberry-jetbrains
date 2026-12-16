@@ -515,6 +515,56 @@ BG = dict(editor="#EFF2F6", gutter="#EFF2F6", line="#E5E9F0", selection="#C9D0DC
           delete="#F2DFE0", modify="#F3E3CE", warn="#E5C4A1", error="#D5989E",
           badge="#DEC0CC", caret="#A35E75", border="#3B95A9")
 
+# Editor-scheme ColorKeys not covered by our 19 explicit <colors> entries. The
+# official expUI_lightScheme defines 54; without these the scheme inherits the
+# ancient Default values (FILESTATUS_ADDED=#0a7700, INDENT_GUIDE=#e6e6e6, ...)
+# that clash with Foxberry. All values below are Foxberry palette colors.
+SCHEME_COLORS = {
+    # VCS file-status foregrounds (project tree)
+    "FILESTATUS_ADDED": "#619756",       # green-100
+    "FILESTATUS_COPIED": "#619756",
+    "FILESTATUS_modifiedOutside": "#425E93",  # blue-60 (deeper for tab readability)
+    "FILESTATUS_MODIFIED": "#425E93",
+    "FILESTATUS_NOT_CHANGED_IMMEDIATE": "#425E93",
+    "FILESTATUS_NOT_CHANGED_RECURSIVE": "#425E93",
+    "FILESTATUS_RENAMED": "#425E93",
+    "FILESTATUS_MERGED": "#B077AB",      # purple-100
+    "FILESTATUS_UNKNOWN": "#CC7248",     # orange-100
+    "FILESTATUS_DELETED": "#6A7488",     # text-muted
+    "FILESTATUS_IDEA_FILESTATUS_DELETED_FROM_FILE_SYSTEM": "#6A7488",
+    "FILESTATUS_IDEA_FILESTATUS_IGNORED": "#967044",  # text-warning
+    "FILESTATUS_IDEA_FILESTATUS_MERGED_WITH_CONFLICTS": "#BE525A",  # text-error
+    "FILESTATUS_IDEA_FILESTATUS_MERGED_WITH_BOTH_CONFLICTS": "#BE525A",
+    "FILESTATUS_IDEA_FILESTATUS_MERGED_WITH_PROPERTY_CONFLICTS": "#BE525A",
+    "FILESTATUS_addedOutside": "#619756",
+    "FILESTATUS_changelistConflict": "#BE525A",
+    # Gutter line-change markers
+    "ADDED_LINES_COLOR": "#AAC396",      # green-140
+    "MODIFIED_LINES_COLOR": "#89A6D1",   # blue-120
+    "DELETED_LINES_COLOR": "#AAB1BE",    # gray-80
+    "IGNORED_ADDED_LINES_BORDER_COLOR": "#89AF79",    # green-120
+    "IGNORED_MODIFIED_LINES_BORDER_COLOR": "#89A6D1", # blue-120
+    "IGNORED_DELETED_LINES_BORDER_COLOR": "#BCC4D1",  # gray-90
+    # Indent guides / separators / whitespace
+    "INDENT_GUIDE": "#E5E9F0",           # gray-140
+    "RIGHT_MARGIN_COLOR": "#E5E9F0",
+    "METHOD_SEPARATORS_COLOR": "#DFE3EA",  # gray-130
+    "SELECTED_INDENT_GUIDE": "#BCC4D1",    # gray-90
+    "VISUAL_INDENT_GUIDE": "#EDF3FB",      # blue-160
+    "MATCHED_BRACES_INDENT_GUIDE_COLOR": "#489784",  # teal-100
+    "LINE_NUMBER_ON_CARET_ROW_COLOR": "#8E97A8",     # gray-60
+    "WHITESPACES_MODIFIED_LINES_COLOR": "#EED8BF",   # yellow-150
+    "DIFF_SEPARATORS_BACKGROUND": "#E5E9F0",         # gray-140
+    # Annotations / hints / notifications
+    "ANNOTATIONS_COLOR": "#6A7488",      # text-muted
+    "ERROR_HINT": "#FAEBEC",             # red-160
+    "INFORMATION_HINT": "#ECEFF4",       # white
+    "QUESTION_HINT": "#EDF3FB",          # blue-160
+    "NOTIFICATION_BACKGROUND": "#F8F0E4",  # yellow-160
+    "PROMOTION_PANE": "#EDF3FB",         # blue-160
+    "RECENT_LOCATIONS_SELECTION": "#EDF3FB",  # blue-160
+}
+
 
 def a(name, fg=None, bg=None, font=None, eff=None, effc=None, stripe=None, base=None):
     d = {"name": name}
@@ -675,6 +725,8 @@ def render_scheme(name, contrast_mode):
         # Quick-documentation popup reads EditorColors.DOCUMENTATION_COLOR, not
         # the UI theme's EditorPane background; default is #F7F7F7.
         '    <option name="DOCUMENTATION_COLOR" value="EFF2F6" />',
+        "    <!-- Foxberry ColorKeys for VCS status / line markers / guides / hints -->",
+        *[f'    <option name="{k}" value="{v[1:]}" />' for k, v in SCHEME_COLORS.items()],
         "    <!-- Git blame annotation backgrounds: Foxberry -160 tints, no yellow -->",
         '    <option name="VCS_ANNOTATIONS_COLOR_1" value="EFF6ED" />',
         '    <option name="VCS_ANNOTATIONS_COLOR_2" value="EDF3FB" />',

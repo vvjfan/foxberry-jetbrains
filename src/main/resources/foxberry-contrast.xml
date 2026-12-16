@@ -21,6 +21,46 @@
     <option name="DIFF_SEPARATOR_WAVE" value="D8DEE9" />
     <option name="CONSOLE_BACKGROUND_KEY" value="E5E9F0" />
     <option name="DOCUMENTATION_COLOR" value="EFF2F6" />
+    <!-- Foxberry ColorKeys for VCS status / line markers / guides / hints -->
+    <option name="FILESTATUS_ADDED" value="619756" />
+    <option name="FILESTATUS_COPIED" value="619756" />
+    <option name="FILESTATUS_modifiedOutside" value="425E93" />
+    <option name="FILESTATUS_MODIFIED" value="425E93" />
+    <option name="FILESTATUS_NOT_CHANGED_IMMEDIATE" value="425E93" />
+    <option name="FILESTATUS_NOT_CHANGED_RECURSIVE" value="425E93" />
+    <option name="FILESTATUS_RENAMED" value="425E93" />
+    <option name="FILESTATUS_MERGED" value="B077AB" />
+    <option name="FILESTATUS_UNKNOWN" value="CC7248" />
+    <option name="FILESTATUS_DELETED" value="6A7488" />
+    <option name="FILESTATUS_IDEA_FILESTATUS_DELETED_FROM_FILE_SYSTEM" value="6A7488" />
+    <option name="FILESTATUS_IDEA_FILESTATUS_IGNORED" value="967044" />
+    <option name="FILESTATUS_IDEA_FILESTATUS_MERGED_WITH_CONFLICTS" value="BE525A" />
+    <option name="FILESTATUS_IDEA_FILESTATUS_MERGED_WITH_BOTH_CONFLICTS" value="BE525A" />
+    <option name="FILESTATUS_IDEA_FILESTATUS_MERGED_WITH_PROPERTY_CONFLICTS" value="BE525A" />
+    <option name="FILESTATUS_addedOutside" value="619756" />
+    <option name="FILESTATUS_changelistConflict" value="BE525A" />
+    <option name="ADDED_LINES_COLOR" value="AAC396" />
+    <option name="MODIFIED_LINES_COLOR" value="89A6D1" />
+    <option name="DELETED_LINES_COLOR" value="AAB1BE" />
+    <option name="IGNORED_ADDED_LINES_BORDER_COLOR" value="89AF79" />
+    <option name="IGNORED_MODIFIED_LINES_BORDER_COLOR" value="89A6D1" />
+    <option name="IGNORED_DELETED_LINES_BORDER_COLOR" value="BCC4D1" />
+    <option name="INDENT_GUIDE" value="E5E9F0" />
+    <option name="RIGHT_MARGIN_COLOR" value="E5E9F0" />
+    <option name="METHOD_SEPARATORS_COLOR" value="DFE3EA" />
+    <option name="SELECTED_INDENT_GUIDE" value="BCC4D1" />
+    <option name="VISUAL_INDENT_GUIDE" value="EDF3FB" />
+    <option name="MATCHED_BRACES_INDENT_GUIDE_COLOR" value="489784" />
+    <option name="LINE_NUMBER_ON_CARET_ROW_COLOR" value="8E97A8" />
+    <option name="WHITESPACES_MODIFIED_LINES_COLOR" value="EED8BF" />
+    <option name="DIFF_SEPARATORS_BACKGROUND" value="E5E9F0" />
+    <option name="ANNOTATIONS_COLOR" value="6A7488" />
+    <option name="ERROR_HINT" value="FAEBEC" />
+    <option name="INFORMATION_HINT" value="ECEFF4" />
+    <option name="QUESTION_HINT" value="EDF3FB" />
+    <option name="NOTIFICATION_BACKGROUND" value="F8F0E4" />
+    <option name="PROMOTION_PANE" value="EDF3FB" />
+    <option name="RECENT_LOCATIONS_SELECTION" value="EDF3FB" />
     <!-- Git blame annotation backgrounds: Foxberry -160 tints, no yellow -->
     <option name="VCS_ANNOTATIONS_COLOR_1" value="EFF6ED" />
     <option name="VCS_ANNOTATIONS_COLOR_2" value="EDF3FB" />
