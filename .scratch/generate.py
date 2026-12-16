@@ -711,7 +711,9 @@ def render_scheme(name, contrast_mode):
         f'    <option name="CARET" value="{BG["caret"][1:]}" />',
         f'    <option name="CARET_ROW_COLOR" value="{BG["line"][1:]}" />',
         f'    <option name="SELECTION_BACKGROUND" value="{BG["selection"][1:]}" />',
-        f'    <option name="SELECTION_FOREGROUND" value="{p["strong"][1:]}" />',
+        # Leave SELECTION_FOREGROUND empty so token syntax colors show through
+        # the selection background (matches IDEA's expUI_light / Light schemes).
+        '    <option name="SELECTION_FOREGROUND" value="" />',
         # Code-completion (lookup) popup background + advertiser bar. IDEA default
         # LOOKUP_COLOR=f7f7f7 overrides the UI theme's CompletionPopup/background.
         '    <option name="LOOKUP_COLOR" value="EFF2F6" />',
