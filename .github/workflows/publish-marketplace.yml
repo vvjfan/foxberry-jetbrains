@@ -34,7 +34,7 @@ jobs:
             exit 1
           fi
           stamp=$(TZ=Asia/Shanghai date +%Y%m%d%H%M%S)
-          marketplace_version="${version}.${stamp}"
+          marketplace_version="${version}+${stamp}"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "marketplace_version=$marketplace_version" >> "$GITHUB_OUTPUT"
           echo "Base version: $version, Marketplace version: $marketplace_version"
