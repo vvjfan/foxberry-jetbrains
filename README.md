@@ -1,8 +1,9 @@
 # Foxberry for IntelliJ IDEA
 
 [![Sync upstream Foxberry palette](https://github.com/vvjfan/foxberry-jetbrains/actions/workflows/upstream-sync.yml/badge.svg)](https://github.com/vvjfan/foxberry-jetbrains/actions/workflows/upstream-sync.yml)
+[![Foxberry v2.9.0](https://img.shields.io/badge/Foxberry-v2.9.0-A35E75)](https://github.com/miskiewiczm/foxberry/releases/tag/v2.9.0)
 
-Foxberry 的 JetBrains IDE 移植版，基于上游 [miskiewiczm/foxberry](https://github.com/miskiewiczm/foxberry) 的 **palette v2.9.0**。
+Foxberry 的 JetBrains IDE 移植版，基于上游 [miskiewiczm/foxberry](https://github.com/miskiewiczm/foxberry) 的 palette。
 适配 **IntelliJ IDEA 2026.3（build 263.x）**，兼容 2026.3 默认的 Islands Light 界面。
 
 ## 包含的两种主题
@@ -85,7 +86,7 @@ python .scratch/generate.py
 `.github/workflows/upstream-sync.yml` 每天 UTC 03:17（北京时间 11:17）运行一次，也可在 Actions 页面手动触发。它对比上游 `miskiewiczm/foxberry` 最新 Release 的三个调色板文件（`docs/PALETTE.md` 与两份 VS Code 主题 JSON）的哈希：
 
 - **无变化**：直接结束，不提交、不发布。
-- **有变化**：把上游快照存入 `.github/upstream/` 并更新 `.github/upstream-state.json`；同步版本号到 `build.gradle.kts`、`plugin.xml`、`README.md` 和生成脚本；按 `.github/scripts/color_map.json` 把可映射到上游主题键的颜色写入生成脚本；随后重新生成资源、执行 `buildPlugin`、提交并推送，最后创建（或更新）同名 GitHub Release 并附带 ZIP 产物。发布使用工作流自带的 `GITHUB_TOKEN`，无需额外配置密钥。
+- **有变化**：把上游快照存入 `.github/upstream/` 并更新 `.github/upstream-state.json`；同步版本号到 `build.gradle.kts`、`plugin.xml`、`README.md` 的 Foxberry badge 和生成脚本；按 `.github/scripts/color_map.json` 把可映射到上游主题键的颜色写入生成脚本；随后重新生成资源、执行 `buildPlugin`、提交并推送，最后创建（或更新）同名 GitHub Release 并附带 ZIP 产物。发布使用工作流自带的 `GITHUB_TOKEN`，无需额外配置密钥。
 
 映射表覆盖 50 个色值；其余为 JetBrains 侧派生色（色阶明暗锚点、编辑器专用背景、diff 高亮等），不会自动改动。若上游引入了映射表之外的新颜色，需要人工补充映射并核对生成脚本。
 

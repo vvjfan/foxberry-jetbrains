@@ -6,7 +6,8 @@ For every release we compare the palette files (PALETTE.md and the two VS Code t
 JSONs) with the snapshot in .github/upstream. When something changed we:
 
   * store the new upstream snapshot in .github/upstream,
-  * bump version references in build.gradle.kts, plugin.xml, README.md and generate.py,
+  * bump version references in build.gradle.kts, plugin.xml, README.md (including the
+    Foxberry version badge) and generate.py,
   * propagate colors that can be mapped to an upstream theme key (see color_map.json),
   * write workflow outputs so the caller can regenerate, build and publish a release.
 
@@ -159,8 +160,16 @@ def update_versions(version, palette_changed):
     PLUGIN.write_text(plugin, encoding="utf-8")
 
     readme = README.read_text(encoding="utf-8")
-    readme = readme.replace(f"palette v{old}", f"palette v{version}")
-    readme = readme.replace(f"foxberry-jetbrains-{old}.zip", f"foxberry-jetbrains-{version}.zip")
+    readme_replacements = [
+        (f"[![Foxberry v{old}]", f"[![Foxberry v{version}]"),
+        (f"badge/Foxberry-v{old}-", f"badge/Foxberry-v{version}-"),
+        (f"{UPSTREAM}/releases/tag/v{old}", f"{UPSTREAM}/releases/tag/v{version}"),
+        (f"foxberry-jetbrains-{old}.zip", f"foxberry-jetbrains-{version}.zip"),
+    ]
+    for old_text, new_text in readme_replacements:
+        if old_text not in readme:
+            raise SystemExit(f"cannot locate {old_text} in README.md")
+        readme = readme.replace(old_text, new_text)
     README.write_text(readme, encoding="utf-8")
 
     gen = GEN.read_text(encoding="utf-8")
