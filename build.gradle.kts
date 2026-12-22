@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.github.vvjfan"
-version = "2.9.0"
+version = "2.10.0"
 
 repositories {
     mavenCentral()
