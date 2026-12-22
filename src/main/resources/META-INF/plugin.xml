@@ -1,4 +1,4 @@
-<idea-plugin>
+<idea-plugin url="https://github.com/vvjfan/foxberry-jetbrains">
   <id>com.github.vvjfan.foxberry.jetbrains</id>
   <name>Foxberry</name>
   <version>2.9.0</version>
@@ -6,7 +6,7 @@
 
   <depends>com.intellij.modules.platform</depends>
 
-  <vendor url="https://github.com/miskiewiczm/foxberry">miskiewiczm</vendor>
+  <vendor url="https://github.com/vvjfan">vvjfan</vendor>
 
   <description><![CDATA[
     <p><b>Foxberry</b> is a light Nord theme for JetBrains IDEs, ported from
