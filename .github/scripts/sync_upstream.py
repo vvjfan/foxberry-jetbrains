@@ -6,8 +6,8 @@ For every release we compare the palette files (PALETTE.md and the two VS Code t
 JSONs) with the snapshot in .github/upstream. When something changed we:
 
   * store the new upstream snapshot in .github/upstream,
-  * bump version references in build.gradle.kts, plugin.xml, README.md (including the
-    Foxberry version badge) and generate.py,
+  * update upstream palette version references in plugin.xml, README.md (including the
+    Foxberry version badge) and generate.py — the plugin's own version stays independent,
   * propagate colors that can be mapped to an upstream theme key (see color_map.json),
   * write workflow outputs so the caller can regenerate, build and publish a release.
 
@@ -41,7 +41,6 @@ STATE = ROOT / ".github/upstream-state.json"
 SNAPSHOT = ROOT / ".github/upstream"
 COLOR_MAP = ROOT / ".github/scripts/color_map.json"
 GEN = ROOT / ".scratch/generate.py"
-BUILD = ROOT / "build.gradle.kts"
 PLUGIN = ROOT / "src/main/resources/META-INF/plugin.xml"
 README = ROOT / "README.md"
 
@@ -89,8 +88,9 @@ def load_state():
     return json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else None
 
 
-def current_version():
-    match = re.search(r'^version\s*=\s*"([^"]+)"', BUILD.read_text(encoding="utf-8"), re.M)
+def current_upstream_version():
+    """Return the upstream palette version currently declared in the plugin description."""
+    match = re.search(r"upstream palette <b>v([\d.]+)</b>", PLUGIN.read_text(encoding="utf-8"))
     return match.group(1) if match else None
 
 
@@ -140,20 +140,21 @@ def apply_colors(source, blobs):
     return re.sub(r"#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?", substitute, source), len(replacements)
 
 
-def update_versions(version, palette_changed):
-    old = current_version()
+def update_upstream_version(version, palette_changed):
+    old = current_upstream_version()
     if not old:
-        raise SystemExit("cannot read current version from build.gradle.kts")
-
-    build = BUILD.read_text(encoding="utf-8")
-    build = re.sub(r'^version\s*=\s*"[^"]+"', f'version = "{version}"', build, count=1, flags=re.M)
-    BUILD.write_text(build, encoding="utf-8")
+        raise SystemExit("cannot read upstream palette version from plugin.xml")
 
     plugin = PLUGIN.read_text(encoding="utf-8")
-    plugin = plugin.replace(f"<version>{old}</version>", f"<version>{version}</version>")
-    if old != version:
-        kind = "palette and syntax colors updated" if palette_changed else "version sync, palette unchanged"
-        note = f"      <li><b>{version}</b> — Synced with upstream Foxberry v{version} ({kind}).</li>\n"
+    anchor = f"upstream palette <b>v{old}</b>"
+    if anchor not in plugin:
+        raise SystemExit(f"cannot locate {anchor} in plugin.xml")
+    plugin = plugin.replace(anchor, f"upstream palette <b>v{version}</b>")
+    if palette_changed and old != version:
+        note = (
+            f"      <li>Synced with upstream Foxberry palette v{version} "
+            "(palette and syntax colors updated).</li>\n"
+        )
         plugin, count = re.subn(r"(<change-notes><!\[CDATA\[\s*<ul>\s*)", lambda m: m.group(1) + note, plugin, count=1)
         if count != 1:
             raise SystemExit("cannot locate change-notes list in plugin.xml")
@@ -164,7 +165,6 @@ def update_versions(version, palette_changed):
         (f"[![Foxberry v{old}]", f"[![Foxberry v{version}]"),
         (f"badge/Foxberry-v{old}-", f"badge/Foxberry-v{version}-"),
         (f"{UPSTREAM}/releases/tag/v{old}", f"{UPSTREAM}/releases/tag/v{version}"),
-        (f"foxberry-jetbrains-{old}.zip", f"foxberry-jetbrains-{version}.zip"),
     ]
     for old_text, new_text in readme_replacements:
         if old_text not in readme:
@@ -239,7 +239,7 @@ def main():
 
     source, color_count = apply_colors(GEN.read_text(encoding="utf-8"), blobs)
     GEN.write_text(source, encoding="utf-8")
-    update_versions(version, palette_changed)
+    update_upstream_version(version, palette_changed)
 
     emit(changed="true", version=version, tag=tag,
          palette_changed=str(palette_changed).lower(), colors_updated=color_count)
