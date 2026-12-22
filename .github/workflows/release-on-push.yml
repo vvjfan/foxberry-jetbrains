@@ -85,3 +85,10 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_STEP_SUMMARY"
           echo "tag=$TAG" >> "$GITHUB_STEP_SUMMARY"
           echo "asset=foxberry-jetbrains-$VERSION.zip" >> "$GITHUB_STEP_SUMMARY"
+
+  publish-marketplace:
+    needs: release
+    # Same condition as the release job: bot pushes are handled by upstream-sync.yml.
+    if: github.actor != 'github-actions[bot]'
+    uses: ./.github/workflows/publish-marketplace.yml
+    secrets: inherit

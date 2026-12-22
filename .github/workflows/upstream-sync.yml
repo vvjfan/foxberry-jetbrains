@@ -89,3 +89,9 @@ jobs:
           echo "version=${{ steps.sync.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
           echo "palette_changed=${{ steps.sync.outputs.palette_changed }}" >> "$GITHUB_STEP_SUMMARY"
           echo "colors_updated=${{ steps.sync.outputs.colors_updated }}" >> "$GITHUB_STEP_SUMMARY"
+
+  publish-marketplace:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/publish-marketplace.yml
+    secrets: inherit
