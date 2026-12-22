@@ -22,15 +22,11 @@ dependencies {
     }
 }
 
-// Marketplace-only version override: pass -PmarketplaceVersion=<version> when publishing
-// so GitHub releases and upstream palette version keep using project.version.
-val marketplaceVersion = providers.gradleProperty("marketplaceVersion").orNull
-
 intellijPlatform {
     pluginConfiguration {
         id = "com.github.vvjfan.foxberry.jetbrains"
         name = "Foxberry"
-        version = marketplaceVersion ?: project.version.toString()
+        version = project.version.toString()
         ideaVersion {
             sinceBuild = "263"
         }

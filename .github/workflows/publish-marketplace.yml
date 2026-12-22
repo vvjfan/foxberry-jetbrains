@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 
-# Serialize Marketplace uploads across all callers.
+# Serialize Marketplace uploads across all callers (same version cannot be published twice).
 concurrency:
   group: marketplace-publish
   cancel-in-progress: false
@@ -33,31 +33,31 @@ jobs:
             echo "Unable to read version from build.gradle.kts" >&2
             exit 1
           fi
-          stamp=$(TZ=Asia/Shanghai date +%Y%m%d%H%M%S)
-          marketplace_version="${version}+${stamp}"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "marketplace_version=$marketplace_version" >> "$GITHUB_OUTPUT"
-          echo "Base version: $version, Marketplace version: $marketplace_version"
+          echo "Version: $version"
 
-      - name: Check plugin exists on Marketplace
+      - name: Check published versions on Marketplace
         id: check
         env:
+          VERSION: ${{ steps.meta.outputs.version }}
           PLUGIN_ID: com.github.vvjfan.foxberry.jetbrains
         run: |
           set -e
           xml_file=$(mktemp)
           curl -sS --max-time 30 "https://plugins.jetbrains.com/plugins/list?pluginId=${PLUGIN_ID}" -o "$xml_file" || true
-          python3 - "$xml_file" "$GITHUB_OUTPUT" <<'PY'
+          python3 - "$xml_file" "$VERSION" "$GITHUB_OUTPUT" <<'PY'
           import sys
           import xml.etree.ElementTree as ET
-          xml_file, output = sys.argv[1], sys.argv[2]
+          xml_file, version, output = sys.argv[1], sys.argv[2], sys.argv[3]
           try:
               root = ET.parse(xml_file).getroot()
           except ET.ParseError:
               root = ET.Element("plugin-repository")
           plugins = root.findall(".//idea-plugin")
+          versions = {v.text for p in plugins for v in p.findall("version")}
           with open(output, "a", encoding="utf-8") as f:
               f.write(f"plugin_exists={'true' if plugins else 'false'}\n")
+              f.write(f"version_exists={'true' if version in versions else 'false'}\n")
           PY
           rm -f "$xml_file"
 
@@ -67,23 +67,26 @@ jobs:
           echo "::error::Plugin has not been created on JetBrains Marketplace yet. The first publication must be uploaded manually at https://plugins.jetbrains.com/author/me (see README / release workflow)." >&2
           exit 1
 
+      - name: Skip already published version
+        if: steps.check.outputs.version_exists == 'true'
+        run: echo "Version ${{ steps.meta.outputs.version }} is already published on Marketplace, skipping."
+
       - name: Sign and publish to JetBrains Marketplace
-        if: steps.check.outputs.plugin_exists == 'true'
+        if: steps.check.outputs.plugin_exists == 'true' && steps.check.outputs.version_exists != 'true'
         env:
           CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
           PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
           PRIVATE_KEY_PASSWORD: ${{ secrets.PRIVATE_KEY_PASSWORD }}
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
-          MARKETPLACE_VERSION: ${{ steps.meta.outputs.marketplace_version }}
-        run: bash ./gradlew publishPlugin -PmarketplaceVersion="$MARKETPLACE_VERSION" --console=plain
+        run: bash ./gradlew publishPlugin --console=plain
 
       - name: Summarize
         if: always()
         env:
           VERSION: ${{ steps.meta.outputs.version }}
-          MARKETPLACE_VERSION: ${{ steps.meta.outputs.marketplace_version }}
           PLUGIN_EXISTS: ${{ steps.check.outputs.plugin_exists }}
+          VERSION_EXISTS: ${{ steps.check.outputs.version_exists }}
         run: |
-          echo "base_version=$VERSION" >> "$GITHUB_STEP_SUMMARY"
-          echo "marketplace_version=$MARKETPLACE_VERSION" >> "$GITHUB_STEP_SUMMARY"
+          echo "version=$VERSION" >> "$GITHUB_STEP_SUMMARY"
           echo "plugin_exists=$PLUGIN_EXISTS" >> "$GITHUB_STEP_SUMMARY"
+          echo "version_exists=$VERSION_EXISTS" >> "$GITHUB_STEP_SUMMARY"
