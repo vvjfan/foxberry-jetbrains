@@ -11,7 +11,8 @@
     <option name="FOREGROUND" value="3B4252" />
     <option name="CARET" value="A35E75" />
     <option name="CARET_ROW_COLOR" value="E5E9F0" />
-    <option name="SELECTION_BACKGROUND" value="D9BEC6" />
+    <option name="SELECTION_BACKGROUND" value="E2D3D9" />
+    <option name="SELECTION_BACKGROUND_INACTIVE" value="E6DDE3" />
     <option name="SELECTION_FOREGROUND" value="" />
     <option name="LOOKUP_COLOR" value="EFF2F6" />
     <option name="LINE_NUMBERS_COLOR" value="AAB1BE" />

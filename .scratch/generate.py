@@ -84,7 +84,7 @@ def scale(light, badge, bright, text, dark):
 
 
 GRAY = [
-    "#F5F7FA", "#EFF2F6", "#E5E9F0", "#DFE3EA", "#D8DEE9", "#D9BEC6",
+    "#F5F7FA", "#EFF2F6", "#E5E9F0", "#DFE3EA", "#D8DEE9", "#C9D0DC",
     "#C8CEDA", "#BCC4D1", "#AAB1BE", "#96ADC9", "#8E97A8", "#6A7488",
     "#4C566A", "#3B4252", "#2E3440", "#242A35",
 ]
@@ -116,12 +116,12 @@ SEMANTIC = {
 
     "layer-0-bg": "#D1D6E0",
     "layer-0-bg-inline": "#D8DEE9",
-    "layer-0-border": "#D9BEC6",
+    "layer-0-border": "#C9D0DC",
     "layer-0-border-inline": "#BCC4D1",
     "layer-1-bg": "#DFE3EA",
     "layer-1-bg-inline": "#E5E9F0",
     "layer-1-border": "#C8CEDA",
-    "layer-1-border-inline": "#D9BEC6",
+    "layer-1-border-inline": "#C9D0DC",
     "layer-2-bg": "#EFF2F6",
     "layer-2-bg-inline": "#E5E9F0",
     "layer-2-border": "#C8CEDA",
@@ -149,12 +149,12 @@ SEMANTIC = {
 
     "selection-bg-active": "#C6CCD9",
     "selection-bg-active-muted": "#D8DEE9",
-    "selection-bg-inactive": "#D9BEC6",
+    "selection-bg-inactive": "#C9D0DC",
     "selection-bg-hovered": "#2E344010",
     "tab-selected-bg-active": "#A7BDD4",
     "tab-selected-bg-inactive": "#D8DEE9",
     "tab-selected-border-active": "#658ACD",
-    "tab-selected-border-inactive": "#D9BEC6",
+    "tab-selected-border-inactive": "#C9D0DC",
     "toolbar-selected-bg": "#A7BDD4",
     "toolbar-selected-bg-hovered": "#96ADC9",
     "toolbar-selected-bg-active": "#5374B3",
@@ -177,7 +177,7 @@ SEMANTIC = {
     "tool-window-border-inline": "#D8DDE5",
     "main-window-bg": "#D1D6E0",
     "main-window-bg-alt": "#D8DEE9",
-    "main-window-border": "#D9BEC6",
+    "main-window-border": "#C9D0DC",
     "dialog-bg": "#DFE3EA",
     "dialog-bg-inline": "#EFF2F6",
     "dialog-border": "#C8CEDA",
@@ -186,17 +186,17 @@ SEMANTIC = {
     "popup-bg-inline": "#E5E9F0",
     "popup-border": "#C8CEDA",
     "popup-border-inline": "#D8DDE5",
-    "popup-border-windows": "#D9BEC6",
+    "popup-border-windows": "#C9D0DC",
     "feedback-bg": "#EFF2F6",
-    "feedback-border": "#D9BEC6",
+    "feedback-border": "#C9D0DC",
     "feedback-bg-inline": "#DFE3EA",
     "got-it-bg": "#EFF2F6",
-    "got-it-border": "#D9BEC6",
+    "got-it-border": "#C9D0DC",
 
     "control-bg": "#EFF2F6",
     "control-bg-disabled": "#E5E9F0",
     "control-bg-raised": "#EFF2F6",
-    "control-border": "#D9BEC6",
+    "control-border": "#C9D0DC",
     "control-border-disabled": "#BCC4D1",
     "control-border-raised": "#AAB1BE",
     "control-bg-small": "#D8DEE9",
@@ -210,7 +210,7 @@ SEMANTIC = {
     "popup-completion-match-text": "#287F92",
     "presentation-assistant-bg": "#2E3440",
     "search-match-bg": "#E8D4B8",
-    "tree-indent-guide-border": "#D9BEC6",
+    "tree-indent-guide-border": "#C9D0DC",
     "icon-default-stroke": "#4C566A",
     "icon-disabled": "#AAB1BE",
     "icon-over-accent": "#ECEFF4",
@@ -510,12 +510,15 @@ def syntax(contrast_mode):
                 text="#3B4252", strong="#2E3440")
 
 
-BG = dict(editor="#EFF2F6", gutter="#EFF2F6", line="#E5E9F0", selection="#D9BEC6",
+# Upstream v2.10 marks text selection in pale foxberry #D9BEC6 at 60% on the
+# editor (#EFF2F6), which composites to #E2D3D9 (keeps syntax colors legible,
+# 3.1:1 for the weakest token). Inactive selection is 40% -> #E6DDE3.
+BG = dict(editor="#EFF2F6", gutter="#EFF2F6", line="#E5E9F0", selection="#E2D3D9",
           match="#D8DEE9", word="#CBDDD9", search="#D3E6E3", insert="#E1EFDE",
           delete="#F2DFE0", modify="#F3E3CE", warn="#E5C4A1", error="#D5989E",
           badge="#DEC0CC", caret="#A35E75", border="#3B95A9")
 
-# Editor-scheme ColorKeys not covered by our 19 explicit <colors> entries. The
+# Editor-scheme ColorKeys not covered by our explicit <colors> entries. The
 # official expUI_lightScheme defines 54; without these the scheme inherits the
 # ancient Default values (FILESTATUS_ADDED=#0A7700, INDENT_GUIDE=#E6E6E6, ...)
 # that clash with Foxberry. All values below are Foxberry palette colors.
@@ -711,6 +714,7 @@ def render_scheme(name, contrast_mode):
         f'    <option name="CARET" value="{BG["caret"][1:]}" />',
         f'    <option name="CARET_ROW_COLOR" value="{BG["line"][1:]}" />',
         f'    <option name="SELECTION_BACKGROUND" value="{BG["selection"][1:]}" />',
+        '    <option name="SELECTION_BACKGROUND_INACTIVE" value="E6DDE3" />',
         # Leave SELECTION_FOREGROUND empty so token syntax colors show through
         # the selection background (matches IDEA's expUI_light / Light schemes).
         '    <option name="SELECTION_FOREGROUND" value="" />',

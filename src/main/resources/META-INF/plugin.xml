@@ -11,7 +11,7 @@
   <description><![CDATA[
     <p><b>Foxberry</b> is a light Nord theme for JetBrains IDEs, ported from
     <a href="https://github.com/miskiewiczm/foxberry">miskiewiczm/foxberry</a>
-    (upstream palette <b>v2.9.0</b>).</p>
+    (upstream palette <b>v2.10.0</b>).</p>
     <p>Every accent is chosen by role: <b>text</b> for words and syntax, <b>bright</b> for bars and git markers,
     <b>badge</b> for labels with dark text. A muted pink <b>foxberry</b> joins the Nord palette as the cursor color.</p>
     <p>The plugin ships two themes:</p>

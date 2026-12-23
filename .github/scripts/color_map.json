@@ -257,7 +257,7 @@
   {
     "from": "#C9D0DC",
     "file": "foxberry-color-theme.json",
-    "locator": "colors:editor.inactiveSelectionBackground"
+    "locator": "colors:input.border"
   },
   {
     "from": "#CAB0C6",
