@@ -5,7 +5,7 @@ color was derived. It is also meant for people and agents adding the theme to
 another program. In the tables, the "Nord" column is the original (dark) Nord
 color that the Foxberry color comes from.
 
-Status: palette version 2.4 (2026-11-13). All values are in the tables below.
+Status: palette version 2.10 (2026-12-22). All values are in the tables below.
 
 ## Core principles
 
@@ -25,25 +25,51 @@ Status: palette version 2.4 (2026-11-13). All values are in the tables below.
    from the palette. Dark text on bronze reaches only 2.3:1, so for highlight
    backgrounds use the nord13 badge, or light text on bronze.
 
+## Bars and accents
+
+The role rule also covers the interface, so that different programs read alike.
+
+1. **A status line is a strip of paper.** The prompt, lualine, yatline and the
+   status bar of Typst desk slides are one light strip (`#F3F5F9`; `#F8F9FB` on
+   slides) on a slightly darker page, with no segments or separators.
+2. **The top bar is for navigation.** In yazi and in Neovim's buffer line it is
+   text only. A window that has a title bar (kitty, Zed, VS Code, desk slides) gets
+   it in `#D1D6E0`, darker than the page below it.
+3. **Meaning is in the color of the text, not of its background.** The mode in
+   lualine and yatline is a bold colored word: normal blue, insert frost, visual
+   foxberry, replace orange, command purple.
+4. **Foxberry marks what you hold:** the cursor, the selection (pale `#D9BEC6`) and
+   visual mode, in every program. Other occurrences of the selected word stay gray:
+   you do not hold them. Used for little else, the color stays easy to find.
+5. **The place you are in is frost** in the prompt (the directory) and on desk
+   slides (the section).
+
+Zed and VS Code keep a status bar in the gray of the title bar: their editor
+(`#EFF2F6`) is almost as light as paper, so a paper strip would disappear. Lualine
+with the mode on a colored badge is still available as `theme = "foxberry"`.
+
 ## Surfaces and text
 
   | Role                                                                           | Nord                                                         | Foxberry                          |
   | ------------------------------------------------------------------------------ | ------------------------------------------------------------ | --------------------------------- |
   | Terminal background (Ghostty, kitty; terminal programs inherit it)             | `#2E3440`                                                    | `#E5E9F0`                         |
   | Zed, VS Code: editor and active tab / panels and tab bar / title bar, status bar (and activity bar) (since 2026-11-13) | `#2E3440` | `#EFF2F6` / `#DFE3EA` / `#D1D6E0` |
+  | kitty: title bar / tab bar; title bar of Typst desk slides                     | `#2E3440` / `#3B4252`                                        | `#D1D6E0`                         |
   | Panel, lualine section C, inactive tab, selection                              | `#3B4252` / `#434C5E`                                        | `#D8DEE9`                         |
-  | Lualine section B, kitty tab bar, lines, separators, empty parts of bars       | `#4C566A`                                                    | `#C9D0DC`                         |
+  | Lualine section B, lines, separators, empty parts of bars                      | `#4C566A`                                                    | `#C9D0DC`                         |
   | Base text                                                                      | `#BFC5D2`                                                    | `#3B4252`                         |
   | Strong text, headings                                                          | `#ECEFF4`                                                    | `#2E3440`                         |
   | Dimmed text (e.g. lualine section C, prompt clock)                             | —                                                            | `#4C566A`                         |
   | Code comments                                                                  | `#616E88`                                                    | `#6A7488`                         |
   | Hints, line numbers, very dim text                                             | `#4C566A`                                                    | `#8E97A8`                         |
   | Cursor                                                                         | `#FF9E64` (Ghostty), `#81A1C1` (kitty)                       | `#A35E75` (foxberry)              |
-  | Text on selection                                                              | Ghostty `#4C566A` on `#ECEFF4`, kitty `#ECEFF4` on `#4C566A` | `#2E3440` on `#D8DEE9`            |
+  | Text on selection                                                              | Ghostty `#4C566A` on `#ECEFF4`, kitty `#ECEFF4` on `#4C566A` | `#2E3440` on `#D9BEC6`; Zed, VS Code: `#D9BEC6` at 60%, syntax colors kept |
 
 **Zed and VS Code: a hierarchy like One Light / Ayu Light.** Three levels about
 0.045 OKLCH L apart (editor 0.960, panels 0.915, chrome 0.875), with greys in
-Nord's hue. Hover `#D7DDE6`, selection `#C6CCD9`, borders `#C8CEDA` / `#D8DDE5`,
+Nord's hue. Hover `#D7DDE6`, list selection `#C6CCD9`, text selection pale foxberry
+(`#D9BEC6` at 60%, `#E2D3D9` on the editor, where the weakest syntax color keeps
+3.1:1; since 2026-12-21), borders `#C8CEDA` / `#D8DDE5`,
 line numbers `#AAB1BE`, active line number `#3B4252`. The UI accent
 (`text.accent`) is nord9 `#5374B3`, the focus border `#A7BDD4`. The integrated
 terminal stays on `#E5E9F0`, like Ghostty. In VS Code, badges, buttons and
@@ -68,7 +94,7 @@ lualine modes and active fields.
   | nord13   | warnings, modified         | `#EBCB8B` | `#967044`   | `#AD8455`    | `#E5C4A1`       |
   | nord14   | strings, additions, success | `#A3BE8C` | `#4E8044`  | `#619756`    | `#AAC396`       |
   | nord15   | constants, numbers, specials | `#B48EAD` | `#986393` | `#B077AB`    | `#CAB0C6`       |
-  | foxberry | cursor, visual mode (lualine) | `#C68B9D` | `#A35E75` | `#BC7890`    | `#DEC0CC`       |
+  | foxberry | cursor, selection, visual mode | `#C68B9D` | `#A35E75` | `#BC7890`    | `#DEC0CC`       |
 
 **foxberry** (since 2026-11-12) is the one accent from outside Nord: a muted pink
 between nord11 and nord15. In OKLCH its hue is H ≈ 359° (nord11 18°, nord15 330°),
@@ -194,4 +220,8 @@ is in `reveal/`, and the showcase page is in `site/`.
   | 2.2           | as 2.1, grey terminal background `#E5E9F0` instead of `#ECEFF4`; panels and bars one step darker |
   | 2.3           | as 2.2, Bronze yellow `#967044` / `#AD8455` / badge `#E5C4A1`; ANSI 14 `#3B95A9` (nord8 bright) instead of `#489784` |
   | 2.4           | as 2.3, but ANSI 14 back to `#489784` (light nord7, following Nord); Zed also `#489784`         |
-  | 2.5 (current) | as 2.4, plus Foxberry Contrast for VS Code, Zed and Neovim: syntax colors at 5:1              |
+  | 2.5           | as 2.4, plus Foxberry Contrast for VS Code, Zed and Neovim: syntax colors at 5:1              |
+  | 2.10 (current) | as 2.5, plus the interface roles of "Bars and accents": status lines on paper `#F3F5F9` with the mode as colored text, the selection in pale foxberry `#D9BEC6` in every program, the kitty title bar and tab bar in `#D1D6E0` |
+
+Releases 2.6 to 2.9 added the Typst and Reveal.js slide and document themes and left the
+palette as in 2.5.

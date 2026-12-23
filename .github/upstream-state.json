@@ -1,10 +1,10 @@
 {
   "upstream": "miskiewiczm/foxberry",
-  "tag": "v2.9.0",
-  "version": "2.9.0",
+  "tag": "v2.10.0",
+  "version": "2.10.0",
   "hashes": {
-    "docs/PALETTE.md": "64979c0d75f9bcc968afa15d2b6c6d59eebd087564d112f0e170cdd505ea2d69",
-    "themes/vscode/themes/foxberry-color-theme.json": "2dd468154dc57095e4402bb1ab3f68a50540ff8522465363da870100d6a75e79",
-    "themes/vscode/themes/foxberry-contrast-color-theme.json": "0e3651581a2613feb6101f90ce6109ec6e042554e3c6c33c928ddcfeb627d8fc"
+    "docs/PALETTE.md": "ce0e118c29a1b836be7b797b5dc96a073688d2297234feeff58b6a48eb8537f9",
+    "themes/vscode/themes/foxberry-color-theme.json": "c518528515ab619f15c9204a90c588ebb4a4290fa1fc8fc0a1892c674f166bf4",
+    "themes/vscode/themes/foxberry-contrast-color-theme.json": "11e7078c3d3c9a61811d73517538df4fd4c7142591f11eed413d1b080eb73f09"
   }
 }
