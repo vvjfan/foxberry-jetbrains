@@ -39,7 +39,9 @@
   ]]></change-notes>
 
   <extensions defaultExtensionNs="com.intellij">
-    <themeProvider id="foxberry.theme.light" path="/foxberry.theme.json"/>
+    <!-- LafDynamicPluginManager schedules the last registered themeProvider as the
+         active theme on plugin install; keep standard Foxberry last so it is the default. -->
     <themeProvider id="foxberry.theme.contrast" path="/foxberry-contrast.theme.json"/>
+    <themeProvider id="foxberry.theme.light" path="/foxberry.theme.json"/>
   </extensions>
 </idea-plugin>

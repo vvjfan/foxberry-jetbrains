@@ -337,6 +337,13 @@ ui.setdefault("CompletionPopup", {}).update({
     "selectionInactiveBackground": "selection-bg-inactive",
 })
 
+# Badge.graySecondaryForeground comes from Islands Light as "gray-70". For the
+# hue scales -70 is the text step (#5374B3 / #4E8044 / #986393), but Foxberry's
+# gray-70 is a hint color (#96ADC9), far too pale for grey badges such as
+# "Productivity" / "VCS" in the Plugins view. Use gray-40 (#4C566A, dimmed text)
+# to match the other badges' text weight.
+ui.setdefault("Badge", {})["graySecondaryForeground"] = "gray-40"
+
 # ---- Foxberry light checkbox / radio icons --------------------------------
 # The Islands skeleton maps checkbox/radio to expUI *dark* SVGs, whose fills are
 # hardcoded #2B2D30/#393B40. ColorPalette patching only rewrites the light
@@ -635,11 +642,10 @@ def attributes(p):
         a("ERROR_ATTRIBUTES", fg=ER),
         a("FOLDED_TEXT_ATTRIBUTES", fg=C, bg=BG["match"]),
         # Inline parameter name hints (e.g. "val:", "entity:"): HintRenderer
-        # composites BACKGROUND at 55% alpha over the editor, so the default
-        # #EDEDED is nearly invisible on #EFF2F6. Matches upstream VS Code's
-        # editorInlayHint.foreground/background (#3B4252 / #C9D0DC).
-        a("INLINE_PARAMETER_HINT", fg="#3B4252", bg="#C9D0DC"),
-        a("INLINE_PARAMETER_HINT_HIGHLIGHTED", fg="#5374B3", bg="#AAB1BE"),
+        # composites BACKGROUND at 55% alpha over the editor (#EFF2F6).
+        # #D1D6E0 composites to #DFE3EA, still deeper than CARET_ROW_COLOR #E5E9F0.
+        a("INLINE_PARAMETER_HINT", fg="#6A7488", bg="#D1D6E0"),
+        a("INLINE_PARAMETER_HINT_HIGHLIGHTED", fg="#5374B3", bg="#C9D0DC"),
         a("INLINE_PARAMETER_HINT_CURRENT", fg="#5374B3", bg="#A7BDD4"),
         a("IMPLICIT_ANONYMOUS_CLASS_PARAMETER_ATTRIBUTES", fg=N),
         a("INSTANCE_FIELD_ATTRIBUTES", fg=TX), a("STATIC_FIELD_ATTRIBUTES", fg=N, font=1),
