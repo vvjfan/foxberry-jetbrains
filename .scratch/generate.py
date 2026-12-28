@@ -552,6 +552,9 @@ SCHEME_COLORS = {
     "INDENT_GUIDE": "#E5E9F0",           # gray-140
     "RIGHT_MARGIN_COLOR": "#E5E9F0",
     "METHOD_SEPARATORS_COLOR": "#DFE3EA",  # gray-130
+    # Block terminal prompt separator; otherwise falls back to near-white
+    # CustomFrameDecorations.separatorForeground and is barely visible.
+    "BLOCK_TERMINAL_PROMPT_SEPARATOR_COLOR": "#AAB1BE",  # gray-80 (dimmed separator)
     "SELECTED_INDENT_GUIDE": "#BCC4D1",    # gray-90
     "VISUAL_INDENT_GUIDE": "#EDF3FB",      # blue-160
     "MATCHED_BRACES_INDENT_GUIDE_COLOR": "#489784",  # teal-100

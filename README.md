@@ -25,7 +25,7 @@ Foxberry 的 JetBrains IDE 移植版，基于上游 [miskiewiczm/foxberry](https
 ./gradlew buildPlugin
 ```
 
-产物在 `build/distributions/foxberry-jetbrains-2.10.0.zip`。
+产物在 `build/distributions/foxberry-jetbrains-2.10.1.zip`。
 
 在 IDEA 中：`Settings → Plugins → ⚙ → Install Plugin from Disk...`，选择该 ZIP，重启。
 
