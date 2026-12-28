@@ -1,7 +1,7 @@
 <idea-plugin url="https://github.com/vvjfan/foxberry-jetbrains">
   <id>com.github.vvjfan.foxberry.jetbrains</id>
   <name>Foxberry</name>
-  <version>2.10.1</version>
+  <version>2.10.2</version>
   <idea-version since-build="263"/>
 
   <depends>com.intellij.modules.platform</depends>
@@ -25,6 +25,7 @@
 
   <change-notes><![CDATA[
     <ul>
+      <li><b>2.10.2</b> — Aligned inline parameter name hint colors with the upstream Foxberry palette (editorInlayHint foreground/background).</li>
       <li><b>2.10.1</b> — Adapted the Block Terminal prompt separator color to the Foxberry palette; completed editor ColorKey and UI detail fixes.</li>
       <li><b>2.10.0</b> — Synced with upstream Foxberry v2.10.0 (palette and syntax colors updated).</li>
 <li><b>2.9.0</b> — Synced with upstream Foxberry v2.9.0 (version sync, palette unchanged).</li>

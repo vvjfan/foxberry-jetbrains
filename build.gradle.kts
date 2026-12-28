@@ -7,7 +7,7 @@ plugins {
 
 group = "com.github.vvjfan"
 // Independent plugin version, maintained here — not synced from upstream Foxberry palette releases.
-version = "2.10.1"
+version = "2.10.2"
 
 repositories {
     mavenCentral()
