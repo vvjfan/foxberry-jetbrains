@@ -634,6 +634,13 @@ def attributes(p):
         a("WARNING_ATTRIBUTES", eff=2, effc="#967044", stripe="#AD8455"),
         a("ERROR_ATTRIBUTES", fg=ER),
         a("FOLDED_TEXT_ATTRIBUTES", fg=C, bg=BG["match"]),
+        # Inline parameter name hints (e.g. "val:", "entity:"): HintRenderer
+        # composites BACKGROUND at 55% alpha over the editor, so the default
+        # #EDEDED is nearly invisible on #EFF2F6. Matches upstream VS Code's
+        # editorInlayHint.foreground/background (#3B4252 / #C9D0DC).
+        a("INLINE_PARAMETER_HINT", fg="#3B4252", bg="#C9D0DC"),
+        a("INLINE_PARAMETER_HINT_HIGHLIGHTED", fg="#5374B3", bg="#AAB1BE"),
+        a("INLINE_PARAMETER_HINT_CURRENT", fg="#5374B3", bg="#A7BDD4"),
         a("IMPLICIT_ANONYMOUS_CLASS_PARAMETER_ATTRIBUTES", fg=N),
         a("INSTANCE_FIELD_ATTRIBUTES", fg=TX), a("STATIC_FIELD_ATTRIBUTES", fg=N, font=1),
         a("STATIC_FINAL_FIELD_ATTRIBUTES", fg=N, font=1), a("STATIC_METHOD_ATTRIBUTES", fg=F, font=1),
